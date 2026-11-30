@@ -142,6 +142,38 @@ h4.minus{color:light-dark(#b3261e,#ff8a80)}
 .plate.pledge{background:light-dark(#fde7e7,#3a1c1c)}
 .plate.bankp{background:light-dark(#e7eefc,#1b2538)}
 .pledgebox{margin-top:16px}
+.crwrap{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(20px,4vw,48px);padding:24px 0 8px;align-items:start}
+.crform{display:grid;gap:8px;padding:20px;border:1px solid var(--line);border-radius:18px}
+.fl{font-size:14px;font-weight:600;margin:10px 0 0}
+.fl b{font-weight:700}
+.crform input,.crform select{font:16px Manrope,sans-serif;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.crform input[type=range]{padding:0;border:0;min-height:32px;accent-color:var(--paint)}
+.crform .seg{flex-wrap:wrap;overflow:visible;padding:0}
+.crform .segb{padding:0 12px;font-size:14px}
+.crcust{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px}
+.crres{min-width:0}
+.crbig{padding:22px 24px;border-radius:18px;background:var(--chip)}
+.crlab{margin:0 0 6px;color:var(--mute)}
+.crlab b{color:var(--ink)}
+.crnum{font-size:clamp(34px,5vw,52px);font-weight:700;line-height:1.05;white-space:nowrap}
+.crnum span{font-size:.36em;font-weight:500;color:var(--mute);margin-left:8px;white-space:normal}
+.crdl{display:flex;flex-wrap:wrap;gap:10px 32px;margin:14px 0 0}
+.crdl div{min-width:0}
+.crdl dt{font-size:13px;color:var(--mute)}
+.crdl dd{margin:0;font-weight:700;white-space:nowrap}
+.crsum{margin:14px 0;color:var(--mute)}
+.crlist{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.crrow{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.crrow.off{opacity:.62}
+.crname{font-weight:700;display:flex;align-items:center;gap:8px}
+.crdot{flex:none;width:10px;height:10px;border-radius:50%}
+.crbar{height:12px;background:var(--chip);border-radius:6px;overflow:hidden}
+.crbar i{display:block;height:100%;border-radius:6px}
+.crval{font-weight:700;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.crsub,.crnote{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.crwarn{color:light-dark(#b3261e,#ff8a80);font-weight:600}
+.crmini{display:none}
+@media(max-width:760px){.crmini{display:flex;flex-direction:column;position:sticky;bottom:0;z-index:4;margin:0 max(5vw,16px);padding:10px 16px;border-radius:14px 14px 0 0;background:var(--ink);color:var(--bg);text-decoration:none;line-height:1.3}.crmini b{font-size:18px}.crmini span{font-size:13px;opacity:.8}.crwrap{grid-template-columns:minmax(0,1fr)}.crrow{grid-template-columns:minmax(0,1fr) auto}.crbar{grid-column:1/-1;grid-row:2}}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
 @media(max-width:760px){.body,.howto{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.bar{flex-wrap:wrap;gap:0;padding-top:10px}.logo{width:100%}.tabs{flex:1 1 100%;width:100%}.fig1{padding:16px 12px 16px 0}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig1:nth-child(2n){border-right:0}.fig1:nth-child(-n+2){border-bottom:1px solid var(--line)}}
@@ -1321,6 +1353,197 @@ guides["toyota-corolla"] = { model: "Corolla", path: "toyota/corolla", maxRun: 1
   extraNote: "Ещё в Алматы много Corolla 2020–2023 годов с моторами 1,2 турбо, 1,5 и 2,0 — это версии для Китая и США, не официальные казахстанские. Я их не отбирал, но они есть в общем поиске.",
   sources: "Источники: «За рулём» (zr.ru), Kolesa.ru, Авто.ру, отзывы владельцев на Kolesa.kz, раздел «Реализация имущества» Freedom Bank (Corolla там есть только в Актобе)." };
 
+
+/* ===== Автокредит ===== */
+// Диапазоны ставок: [мин, макс] номинальной ставки, gesv — диапазон ГЭСВ. null = нет данных по этому типу.
+const banks = [
+  { id: "halyk4", name: "Льготный 4% (через Halyk)", color: "#1d7a3e",
+    t: { neu: [4, 4], used: null, priv: null }, gesv: "до 7,5%", down: 0, term: [12, 84], max: 10000000, closed: true,
+    note: "Только новые машины казахстанской сборки стоимостью до 15 млн ₸. Приём заявок закрыт: лимит программы исчерпан (на сентябрь 2026). Следите за возобновлением." },
+  { id: "forte", name: "ForteBank", color: "#7a1f5c",
+    t: { neu: [0.01, 23.5], used: null, priv: null }, gesv: "0,1–26,6%", down: 10, term: [12, 84], max: 50000000,
+    note: "Очень низкие ставки — только по партнёрским программам у конкретных дилеров и марок. По машинам с пробегом данных нет." },
+  { id: "freedom", name: "Freedom Bank", color: "#3a8f2e",
+    t: { neu: [0.1, 31], used: [21.5, 31], priv: [21.5, 24.5] }, gesv: "1,2–35% (частник 27,6–34,5%)", down: 10, term: [60, 84], max: 20000000,
+    note: "Можно купить у частного лица. Комиссий за выдачу и обслуживание нет. Китайские машины — не старше 5 лет. Срок по машинам с пробегом 60–84 мес." },
+  { id: "halyk", name: "Halyk Bank", color: "#0b6b4f",
+    t: { neu: [23, 25], used: [26, 28], priv: null }, gesv: "25,1–32%", down: 10, downNew: 0, term: [6, 84], max: 30000000,
+    note: "На новые машины можно без первого взноса, но ставка тогда выше. Покупку у частника нужно уточнять в банке." },
+  { id: "bcc", name: "Банк ЦентрКредит", color: "#1f4e9c",
+    t: { neu: null, used: [24.8, 29.5], priv: [25.2, 25.2] }, gesv: "29–35%", down: 10, downPriv: 30, term: [24, 84], max: 25000000,
+    commission: 3, kasko: 2,
+    note: "Через автосалон: КАСКО 2% от цены машины на 12 месяцев и комиссия 3% от суммы займа. У частника — взнос от 30%. Китайские, российские и узбекские машины — не старше 3 лет." },
+  { id: "eurasian", name: "Евразийский банк", color: "#b36b00",
+    t: { neu: [0.12, 30], used: [23, 30], priv: null }, gesv: "25,6–35%", down: 10, term: [12, 84], max: 20000000,
+    note: "Только автосалоны и партнёры, у частника нельзя. Комиссий нет. Китайские машины — не старше 5 лет." },
+  { id: "kzi", name: "KZI Bank", color: "#5a4fb3",
+    t: { neu: [21, 25], used: [21, 25], priv: null }, gesv: "23,5–28,5%", down: 10, term: [12, 60], max: 50000000,
+    note: "Только машины не старше 5 лет, срок до 60 месяцев. Минимальный взнос в обзоре не указан, здесь условно 10%." },
+  { id: "bereke", name: "Bereke Bank", color: "#8a6a00",
+    t: { neu: null, used: [30, 30.1], priv: null }, gesv: "34,44–34,99%", down: 10, term: [36, 84], max: 30000000, fee: 46500,
+    note: "Только автосалоны. Комиссия за обслуживание 46 500 ₸. Минимальный срок 36 месяцев. Китайские машины дороже 5 млн ₸ — не старше 3 лет." },
+  { id: "altyn", name: "Altyn Bank", color: "#9c3d1f",
+    t: { neu: [23.5, 30], used: [23.5, 30], priv: null }, gesv: "26,2–34,49%", down: 0, term: [12, 84], max: 30000000,
+    note: "Только машины у партнёров банка, у них возможен кредит без первого взноса." }
+];
+
+const crDefault = { price: 7500000, downPct: 30, term: 60, type: "used", rate: "mid", method: "ann", kasko: 0, custom: "", customName: "Своя ставка" };
+let cr = Object.assign({}, crDefault);
+try { const sv = JSON.parse(localStorage.getItem("dicars-credit") || "null"); if (sv) cr = Object.assign(cr, sv); } catch (e) {}
+const crSave = () => { try { localStorage.setItem("dicars-credit", JSON.stringify(cr)); } catch (e) {} };
+
+const fmt = n => Math.round(n).toLocaleString("ru-RU").replace(/,/g, " ");
+const pct = n => String(Math.round(n * 100) / 100).replace(".", ",") + "%";
+
+function schedule(S, ratePct, n, method) {
+  const r = ratePct / 100 / 12;
+  if (S <= 0) return { first: 0, last: 0, total: 0 };
+  if (method === "diff") {
+    const base = S / n; let total = 0;
+    for (let k = 0; k < n; k++) total += base + (S - base * k) * r;
+    return { first: base + S * r, last: base + base * r, total };
+  }
+  const p = r === 0 ? S / n : S * r / (1 - Math.pow(1 + r, -n));
+  return { first: p, last: p, total: p * n };
+}
+
+// Если нижняя граница — акционная (меньше 5% при верхней больше 10%), «средняя» считается по верхней: акции дают только у партнёров.
+const isPromo = range => range[0] < 5 && range[1] > 10;
+function pickRate(range, mode) { if (mode === "min") return range[0]; if (mode === "max" || isPromo(range)) return range[1]; return (range[0] + range[1]) / 2; }
+
+function calcBank(b) {
+  const range = b.t[cr.type];
+  const price = cr.price, down = price * cr.downPct / 100, S = price - down;
+  const res = { b, ok: !!range, warn: [] };
+  if (!range) { res.warn.push(cr.type === "neu" ? "нет программы для новых машин в данных" : cr.type === "priv" ? "у частного лица этот банк не кредитует или данных нет" : "нет данных по машинам с пробегом"); return res; }
+  const minDown = cr.type === "neu" && b.downNew !== undefined ? b.downNew : cr.type === "priv" && b.downPriv !== undefined ? b.downPriv : b.down;
+  if (cr.downPct < minDown) res.warn.push(`нужен взнос от ${minDown}%`);
+  if (cr.term < b.term[0] || cr.term > b.term[1]) res.warn.push(`срок ${b.term[0]}–${b.term[1]} мес`);
+  if (S > b.max) res.warn.push(`сумма займа до ${fmt(b.max / 1e6)} млн ₸`);
+  if (b.id === "halyk4" && price > 15000000) res.warn.push("машина дороже 15 млн ₸");
+  if (b.closed) res.warn.push("приём заявок сейчас закрыт");
+  res.rate = pickRate(range, cr.rate); res.range = range;
+  const sc = schedule(S, res.rate, cr.term, cr.method);
+  const years = Math.ceil(cr.term / 12);
+  const kascoPct = (b.kasko || 0) + (+cr.kasko || 0);
+  res.extras = S * (b.commission || 0) / 100 + (b.fee || 0) + price * kascoPct / 100 * years;
+  res.first = sc.first; res.last = sc.last; res.total = sc.total; res.S = S; res.down = down;
+  res.over = sc.total - S + res.extras;
+  res.full = down + sc.total + res.extras;
+  return res;
+}
+
+function crRows() {
+  const list = banks.map(calcBank);
+  const c = parseFloat(String(cr.custom).replace(",", "."));
+  if (c >= 0) {
+    const fake = { id: "custom", name: cr.customName || "Своя ставка", color: "#14161a", t: { neu: [c, c], used: [c, c], priv: [c, c] }, gesv: "—", down: 0, term: [1, 120], max: 1e12, note: "Ставка, которую вы ввели сами — например, из предложения банка." };
+    list.unshift(calcBank(fake));
+  }
+  return list;
+}
+
+function creditResults() {
+  const rows = crRows();
+  const good = rows.filter(r => r.ok && !r.warn.length).sort((a, b) => a.over - b.over);
+  const rest = rows.filter(r => !(r.ok && !r.warn.length));
+  const best = good[0];
+  const maxOver = Math.max(1, ...rows.filter(r => r.ok).map(r => r.over));
+  const S = cr.price * (1 - cr.downPct / 100);
+  const big = best ? `<div class="crbig">
+      <p class="crlab">Лучше всего по переплате: <b>${esc(best.b.name)}</b></p>
+      <div class="crnum num">${fmt(best.first)}<span>₸ в месяц${cr.method === "diff" ? ", первый платёж" : ""}</span></div>
+      <dl class="crdl">
+        <div><dt>Ставка</dt><dd>${pct(best.rate)}</dd></div>
+        <div><dt>Переплата</dt><dd>${fmt(best.over)} ₸</dd></div>
+        <div><dt>Машина обойдётся</dt><dd>${fmt(best.full)} ₸</dd></div>
+      </dl>
+    </div>` : `<div class="crbig"><p class="crlab">При таких условиях ни один банк из списка не подходит. Посмотрите предупреждения ниже: обычно мешает слишком маленький взнос или срок.</p></div>`;
+  const bar = r => {
+    const w = r.ok ? Math.max(3, r.over / maxOver * 100) : 0;
+    return `<li class="crrow${r.warn.length ? " off" : ""}">
+      <div class="crname"><span class="crdot" style="background:${esc(r.b.color)}"></span>${esc(r.b.name)}</div>
+      <div class="crbar"><i style="width:${w}%;background:${esc(r.b.color)}"></i></div>
+      <div class="crval">${r.ok ? `${fmt(r.first)} ₸/мес` : "—"}</div>
+      <div class="crsub">${r.ok ? `ставка ${pct(r.rate)} (диапазон ${pct(r.range[0])}–${pct(r.range[1])}${isPromo(r.range) ? ", нижняя — только акции у партнёрских дилеров" : ""}), ГЭСВ ${esc(r.b.gesv)}, переплата ${fmt(r.over)} ₸` : ""}${r.warn.length ? `<b class="crwarn"> Не подходит: ${esc(r.warn.join("; "))}.</b>` : ""}</div>
+      <div class="crnote">${esc(r.b.note)}</div>
+    </li>`;
+  };
+  const reg = cr.type !== "neu" && cr.downPct < 50
+    ? `<p class="honest">До 31 декабря 2026 года машины с пробегом освобождены от проверки долговой нагрузки только при взносе от 50% (для машин до 3 лет — от 30%). С меньшим взносом банк проверит, хватает ли вашего официального дохода. С 1 января 2027 года эти исключения отменяются для всех.</p>` : "";
+  return `${big}
+    <p class="crsum">Сумма займа: <b>${fmt(S)} ₸</b> · первый взнос ${fmt(cr.price - S)} ₸ · срок ${cr.term} мес</p>
+    ${reg}
+    <ol class="crlist">${good.concat(rest).map(bar).join("")}</ol>`;
+}
+
+function crMiniText() {
+  const best = crRows().filter(r => r.ok && !r.warn.length).sort((a, b) => a.over - b.over)[0];
+  return best ? `<b>${fmt(best.first)} ₸/мес</b><span>${esc(best.b.name)} · ${pct(best.rate)} · переплата ${fmt(best.over)} ₸</span>` : `<span>Ни один банк не подходит, смотрите условия</span>`;
+}
+
+function creditView() {
+  const allPicks = [];
+  Object.values(guides).forEach(g => g.hunts.forEach(h => (h.picks || []).concat(h.bankPicks || []).forEach(p => allPicks.push({ label: `${h.name || "Toyota Camry"} ${p.year}, ${h.city}, ${fmt(p.price)} ₸`, price: p.price }))));
+  allPicks.sort((a, b) => a.price - b.price);
+  const segC = (name, items, cur) => `<div class="seg" role="radiogroup">${items.map(([v, t]) => `<button type="button" class="segb" data-cr="${name}" data-v="${v}" aria-pressed="${String(v) === String(cur)}" aria-selected="${String(v) === String(cur)}">${t}</button>`).join("")}</div>`;
+  return `<section style="--paint:#1f4e9c">
+    <div class="wrap head"><div><p class="brand">Калькулятор</p><h1>Автокредит: сравнение банков</h1></div>
+      <ul class="meta"><li>Данные на ноябрь 2026</li><li>${banks.length} программ</li></ul></div>
+    <div class="wrap crwrap">
+      <form class="crform" id="crForm" onsubmit="return false">
+        <label class="fl" for="crPick">Машина из подбора</label>
+        <select id="crPick"><option value="">— выбрать, чтобы подставить цену —</option>${allPicks.map(p => `<option value="${p.price}">${esc(p.label)}</option>`).join("")}</select>
+        <label class="fl" for="crPrice">Цена машины, ₸</label>
+        <input id="crPrice" inputmode="numeric" value="${fmt(cr.price)}">
+        <label class="fl" for="crDown">Первый взнос: <b id="crDownOut">${cr.downPct}% · ${fmt(cr.price * cr.downPct / 100)} ₸</b></label>
+        <input id="crDown" type="range" min="0" max="90" step="5" value="${cr.downPct}">
+        <label class="fl" for="crTerm">Срок: <b id="crTermOut">${cr.term} мес (${(cr.term / 12).toString().replace(".", ",")} г.)</b></label>
+        <input id="crTerm" type="range" min="12" max="84" step="6" value="${cr.term}">
+        <p class="fl">Какая машина</p>
+        ${segC("type", [["neu", "Новая из салона"], ["used", "С пробегом в салоне"], ["priv", "С пробегом у частника"]], cr.type)}
+        <p class="fl">Считать по ставке</p>
+        ${segC("rate", [["min", "Лучшей"], ["mid", "Средней"], ["max", "Худшей"]], cr.rate)}
+        <p class="fl">Погашение</p>
+        ${segC("method", [["ann", "Равными платежами"], ["diff", "Дифференцированное"]], cr.method)}
+        <label class="fl" for="crKasko">Своё КАСКО, % от цены в год</label>
+        <input id="crKasko" inputmode="decimal" value="${esc(cr.kasko)}">
+        <label class="fl" for="crCustom">Ставка из вашего предложения банка, %</label>
+        <div class="crcust"><input id="crCustomName" value="${esc(cr.customName)}" aria-label="Название"><input id="crCustom" inputmode="decimal" placeholder="например, 24,5" value="${esc(cr.custom)}" aria-label="Ставка"></div>
+        <button type="button" class="copy" id="crReset">Сбросить</button>
+      </form>
+      <div class="crres" id="crRes">${creditResults()}</div>
+    </div>
+    <a class="crmini" id="crMini" href="#crRes">${crMiniText()}</a>
+    <div class="wrap"><p class="sample">Расчёт ознакомительный. Банки дают лучшую ставку не всем: итог зависит от дохода, кредитной истории, машины и дилера. Сравнивайте ГЭСВ и полную сумму выплат в договоре. Источники: Finance.kz (обновлено в ноябре 2026), Finratings.kz (август 2026), Zakon.kz (август 2026), сайт Банка ЦентрКредит. КАСКО у БЦК учтено на весь срок, если продлевать его каждый год.</p></div>
+  </section>`;
+}
+
+function bindCredit() {
+  const $ = id => document.getElementById(id);
+  const num = v => +String(v).replace(/[^\d]/g, "") || 0;
+  const upd = () => {
+    $("crDownOut").textContent = `${cr.downPct}% · ${fmt(cr.price * cr.downPct / 100)} ₸`;
+    $("crTermOut").textContent = `${cr.term} мес (${(cr.term / 12).toString().replace(".", ",")} г.)`;
+    $("crRes").innerHTML = creditResults(); $("crMini").innerHTML = crMiniText(); crSave();
+  };
+  $("crPrice").addEventListener("input", e => { cr.price = num(e.target.value); upd(); });
+  $("crPrice").addEventListener("blur", e => { e.target.value = fmt(cr.price); });
+  $("crPick").addEventListener("change", e => { if (e.target.value) { cr.price = +e.target.value; $("crPrice").value = fmt(cr.price); upd(); } });
+  $("crDown").addEventListener("input", e => { cr.downPct = +e.target.value; upd(); });
+  $("crTerm").addEventListener("input", e => { cr.term = +e.target.value; upd(); });
+  $("crKasko").addEventListener("input", e => { cr.kasko = String(e.target.value).replace(",", "."); upd(); });
+  $("crCustom").addEventListener("input", e => { cr.custom = e.target.value; upd(); });
+  $("crCustomName").addEventListener("input", e => { cr.customName = e.target.value; upd(); });
+  $("crForm").addEventListener("click", e => {
+    const b = e.target.closest("[data-cr]"); if (!b) return;
+    cr[b.dataset.cr] = b.dataset.v;
+    b.parentElement.querySelectorAll("[data-cr]").forEach(x => { x.setAttribute("aria-pressed", x === b); x.setAttribute("aria-selected", x === b); });
+    upd();
+  });
+  $("crReset").addEventListener("click", () => { cr = Object.assign({}, crDefault); crSave(); render(); });
+}
+
 const guideState = {};
 const gs = id => guideState[id] || (guideState[id] = { year: id === "camry-50" ? 2 : id === "camry-70" ? 0 : 1, city: 0 });
 
@@ -1428,6 +1651,7 @@ function pickCard(p, h, i) {
 function tabsHtml(cur) {
   const t = cars.map(c => `<a class="tab" href="#${esc(c.id)}" ${c.id === cur ? 'aria-current="page"' : ""}><small>${esc(c.brand)}</small><b>${esc(c.model)}</b></a>`);
   if (cars.length > 1) t.unshift(`<a class="tab" href="#compare" ${cur === "compare" ? 'aria-current="page"' : ""}><small>Все модели</small><b>Сравнение</b></a>`);
+  t.unshift(`<a class="tab" href="#credit" ${cur === "credit" ? 'aria-current="page"' : ""}><small>Калькулятор</small><b>Автокредит</b></a>`);
   t.push(`<a class="tab add" href="#add" ${cur === "add" ? 'aria-current="page"' : ""}><span aria-hidden="true">+</span> Добавить</a>`);
   return t.join("");
 }
@@ -1510,10 +1734,11 @@ const tabs = document.getElementById("tabs");
 
 function render() {
   let id = location.hash.slice(1);
-  if (!(id === "add" || (id === "compare" && cars.length > 1) || cars.some(c => c.id === id))) id = cars[0] ? cars[0].id : "add";
+  if (!(id === "add" || id === "credit" || (id === "compare" && cars.length > 1) || cars.some(c => c.id === id))) id = cars[0] ? cars[0].id : "add";
   tabs.innerHTML = tabsHtml(id);
   const car = cars.find(c => c.id === id);
-  view.innerHTML = car ? carView(car) : id === "compare" ? compareView() : addView();
+  view.innerHTML = car ? carView(car) : id === "credit" ? creditView() : id === "compare" ? compareView() : addView();
+  if (id === "credit") bindCredit();
   document.title = car ? car.brand + " " + car.model + " · DiCars" : "DiCars";
   if (car && car.guide) bindGuide(car);
   const tpl = document.getElementById("tpl");
