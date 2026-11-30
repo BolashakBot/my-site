@@ -1073,7 +1073,7 @@ const C3 = [{ name: "Алматы", slug: "almaty" }, { name: "Атырау", sl
 
 guides["hyundai-elantra"] = { model: "Elantra", path: "hyundai/elantra", maxRun: 30000, search: "", date: "30 ноября 2026",
   rules: "Hyundai Elantra, пробег до 30 000 км, цена до 8 000 000 ₸, растаможена в Казахстане.",
-  note: "Честно про бюджет: новая Elantra после обновления стоила у дилеров от 10,99 млн ₸, поэтому машин почти без пробега дешевле 8 млн, скорее всего, будет очень мало.",
+  note: "Честно про бюджет: новая Elantra после обновления стоила у дилеров от 10,99 млн ₸. Поэтому почти все подходящие объявления — китайская версия 1,5 с вариатором, а не казахстанская сборка.",
   years: [
     { y: "2021–2022", tag: "до рестайлинга",
       what: "Седьмое поколение (CN7) до обновления. Моторы 1,6 на 128 л.с. и 2,0 на 149 л.с.",
@@ -1117,7 +1117,31 @@ guides["hyundai-elantra"] = { model: "Elantra", path: "hyundai/elantra", maxRun:
     "При пробеге до 30 тыс. км у машины ещё должна действовать гарантия. Узнайте у дилера, до какого числа.",
     "Если в объявлении указан пробег в несколько сотен километров при возрасте 2–3 года — это либо ошибка, либо скрутка."
   ],
-  hunts: C3.map(c => pend("el", c, c.slug === "shymkent" ? { bankNote: "У Freedom Bank в Шымкенте есть Elantra 2013 за 4 686 667 ₸ через судебную реализацию, но с пробегом 555 666 км и механикой. Под ваши условия не подходит." } : null)),
+  hunts: [
+    { id: "el-almaty", city: "Алматы", slug: "almaty", found: 13, name: "Hyundai Elantra", body: "sedan",
+      bankNote: "Объявлений с залогом или кредитом нет, у Freedom Bank Elantra в Алматы тоже нет.",
+      picks: [
+        { ad: 234103847, year: 2025, gen: "R1", price: 7900000, run: 18000, eng: "1,5, вариатор", color: "Красный", hex: "#b3122a", plate: "ask",
+          plateNote: "Растаможена, про учёт ничего не написано",
+          says: "Продают из-за переезда за границу. Пробег 18 тыс. км, есть CarPlay.",
+          watch: "Мотор 1,5 с вариатором — это китайская Elantra, в Казахстане такую не собирают. Узнайте, откуда машина и обслужит ли её дилер Hyundai." },
+        { ad: 232924006, year: 2023, gen: "R1", price: 7900000, run: 17000, eng: "1,5, вариатор", color: "Цвет не указан", hex: "#9aa0a6", plate: "ask",
+          plateNote: "Растаможена, про учёт ничего не написано",
+          says: "Пробег 17 тыс. км, без торга и обмена.",
+          watch: "Тоже китайская версия 1,5 с вариатором. Описания почти нет, расспросите про историю." }
+      ] },
+    { id: "el-atyrau", city: "Атырау", slug: "atyrau", found: 6, name: "Hyundai Elantra", body: "sedan", picks: [],
+      bankNote: "По фильтру нашлось 6 объявлений, но это старые Elantra с явно выдуманным пробегом (например, 2020 год и 138 км). Подходящих нет." },
+    { id: "el-shymkent", city: "Шымкент", slug: "shymkent", found: 1, name: "Hyundai Elantra", body: "sedan",
+      bankNote: "У Freedom Bank в Шымкенте есть Elantra 2013 за 4 686 667 ₸ через судебную реализацию, но с пробегом 555 666 км и механикой. Под ваши условия не подходит.",
+      picks: [
+        { ad: 234068149, year: 2024, gen: "R1", price: 8000000, run: 30000, eng: "1,5, вариатор", color: "Цвет не указан", hex: "#9aa0a6", plate: "ask",
+          plateNote: "Растаможена, про учёт ничего не написано",
+          says: "Один владелец, состояние нового, кузов полностью в заводской краске, пробег оригинальный. Торга нет совсем.",
+          watch: "Китайская версия 1,5 с вариатором и пробег ровно на границе 30 тыс. км." }
+      ] }
+  ],
+  extraNote: "Ещё в Алматы продают Elantra 2025 года с мотором 1,6 и пробегом 10 тыс. км за 5,5 млн ₸, вдвое дешевле новой, и без описания. Elantra 2023 года за 4,5 млн ₸ после удара в левую переднюю часть. Обе я в подборку не взял.",
   sources: "Источники: Kolesa.ru, отзывы владельцев на Kolesa.kz, раздел «Реализация имущества» Freedom Bank." };
 
 guides["geely-coolray"] = { model: "Coolray", path: "geely/coolray", maxRun: 30000, search: "", date: "30 ноября 2026",
@@ -1178,7 +1202,32 @@ guides["geely-coolray"] = { model: "Coolray", path: "geely/coolray", maxRun: 300
     "ТО по регламенту каждые 10 тыс. км. Мотор с непосредственным впрыском, поэтому многие меняют масло чаще.",
     "При пробеге до 30 тыс. км машина должна быть на гарантии. Проверьте это у дилера по VIN."
   ],
-  hunts: C3.map(c => pend("gc", c)),
+  hunts: [
+    { id: "gc-almaty", city: "Алматы", slug: "almaty", found: 5, name: "Geely Coolray", body: "suv",
+      bankNote: "Объявлений с залогом или кредитом нет, у Freedom Bank Coolray нет.",
+      picks: [
+        { ad: 234096513, year: 2024, gen: "R1", price: 7800000, run: 26000, eng: "1,5 турбо, робот", color: "Цвет не указан", hex: "#9aa0a6", plate: "likely",
+          plateNote: "Дилерская машина, на гарантии",
+          says: "Комплектация Standard, на дилерской гарантии.",
+          watch: "Новая Standard стоит от 8,29 млн ₸, так что выгода около полумиллиона. Проверьте гарантию по VIN." },
+        { ad: 234038984, year: 2024, gen: "R1", price: 7700000, run: 4500, eng: "1,5 турбо, робот", color: "Серый металлик", hex: "#7d838b", plate: "ask",
+          plateNote: "Про учёт ничего не написано",
+          says: "Состояние нового, пробег 4500 км, ездила девушка на учёбу. Доустановлены подогрев передних сидений и русификация, есть два комплекта резины и два ключа.",
+          watch: "Раз понадобилась русификация, машина, скорее всего, привезена из Китая. Уточните, есть ли гарантия у казахстанского дилера." },
+        { ad: 233247880, year: 2024, gen: "R1", price: 7800000, run: 8500, eng: "1,5 турбо, робот", color: "Серый металлик", hex: "#7d838b", plate: "ask",
+          plateNote: "Про учёт ничего не написано",
+          says: "Практически новая. В тексте продавец пишет окончательную цену 7,5 млн ₸, хотя в объявлении 7,8 млн.",
+          watch: "Продавец сейчас за границей, машину покажет другой человек. Деньги — только после осмотра и проверки документов." },
+        { ad: 233530347, year: 2024, gen: "R1", price: 7000000, run: 21000, eng: "1,5 турбо, робот", color: "Серый металлик", hex: "#7d838b", plate: "ask",
+          plateNote: "Продавец пишет «не дилер»",
+          says: "Самый дешёвый в подборке, полная комплектация.",
+          watch: "Дешевле остальных на 700–800 тыс. Выясните почему: пригнанная машина, ДТП или просто срочная продажа." }
+      ] },
+    { id: "gc-atyrau", city: "Атырау", slug: "atyrau", found: 0, name: "Geely Coolray", body: "suv", picks: [],
+      bankNote: "По вашим фильтрам в Атырау Coolray нет ни одного." },
+    { id: "gc-shymkent", city: "Шымкент", slug: "shymkent", found: 0, name: "Geely Coolray", body: "suv", picks: [],
+      bankNote: "По вашим фильтрам в Шымкенте Coolray нет ни одного." }
+  ],
   sources: "Источники: «За рулём» (zr.ru), Авто.ру, Kolesa.kz, Kursiv.media, раздел «Реализация имущества» Freedom Bank." };
 
 guides["toyota-corolla"] = { model: "Corolla", path: "toyota/corolla", maxRun: 100000, search: "", date: "30 ноября 2026",
@@ -1237,7 +1286,39 @@ guides["toyota-corolla"] = { model: "Corolla", path: "toyota/corolla", maxRun: 1
     "Попросите сервисную книжку и проверьте историю ТО у дилера Toyota по VIN.",
     "Перед покупкой загляните под днище и на арки: у прошлого поколения кузов был не очень стойким к ржавчине."
   ],
-  hunts: C3.map(c => pend("tc", c)),
+  hunts: [
+    { id: "tc-almaty", city: "Алматы", slug: "almaty", found: 38, name: "Toyota Corolla", body: "sedan",
+      bankNote: "Объявлений с залогом или кредитом нет. У Freedom Bank Corolla есть только в Актобе.",
+      picks: [
+        { ad: 234193538, year: 2019, gen: "E210", price: 7700000, run: 53000, eng: "1,6, вариатор", color: "Цвет не указан", hex: "#9aa0a6", plate: "likely",
+          plateNote: "Бывшая служебная машина международной компании",
+          says: "С 2021 года ездила только по городу, обслуживалась компанией вовремя. Нынешний владелец выкупил её в этом году.",
+          watch: "Хороший вариант по году и пробегу. Попросите документы по обслуживанию от компании." },
+        { ad: 198695532, year: 2021, gen: "E210", price: 7800000, run: 55000, eng: "1,6, вариатор", color: "Цвет не указан", hex: "#9aa0a6", plate: "ask",
+          plateNote: "Про учёт ничего не написано",
+          says: "Самая свежая официальная версия 1,6 в подборке. Описание короткое: без вложений.",
+          watch: "Судя по номеру, объявление висит давно. Значит, можно торговаться. Спросите, почему не продаётся." },
+        { ad: 232723372, year: 2017, gen: "E180", price: 8000000, run: 41000, eng: "1,6, вариатор", color: "Чёрный металлик", hex: "#22252b", plate: "likely",
+          plateNote: "Куплена в дилерском центре Toyota",
+          says: "Пробег всего 41 тыс. км: на машине ездил отец, стояла в подземном паркинге. Торг для реального покупателя.",
+          watch: "Для 2017 года пробег очень маленький. Сверьте его с историей ТО у дилера." },
+        { ad: 234159561, year: 2020, gen: "E210", price: 5900000, run: 89000, eng: "1,8, вариатор", color: "Белый", hex: "#eef0f2", plate: "yes",
+          plateNote: "В описании: растаможена, на учёте в РК, без залогов и арестов",
+          says: "Продают ниже рынка, потому что нужны деньги. Пробег родной, продавец готов к любой проверке.",
+          watch: "Мотора 1,8 у официальных казахстанских Corolla нет, значит, машина привезена, скорее всего из США. Пробейте VIN по американским базам." }
+      ] },
+    { id: "tc-atyrau", city: "Атырау", slug: "atyrau", found: 5, name: "Toyota Corolla", body: "sedan",
+      bankNote: "Объявлений с залогом нет. Ещё есть Corolla 2019 за 3,9 млн ₸, но она бита спереди, её я не взял.",
+      picks: [
+        { ad: 232761269, year: 2018, gen: "E180", price: 7500000, run: 92000, eng: "1,6, вариатор", color: "Вишня металлик", hex: "#6d1a2a", plate: "yes",
+          plateNote: "Куплена в Toyota Centr Atyrau, дилерская",
+          says: "Единственная подходящая в Атырау: остальные объявления — старые машины или с выдуманным пробегом.",
+          watch: "Пробег близко к 100 тыс. км. Спросите про цепь ГРМ и замены масла в вариаторе." }
+      ] },
+    { id: "tc-shymkent", city: "Шымкент", slug: "shymkent", found: 4, name: "Toyota Corolla", body: "sedan", picks: [],
+      bankNote: "По фильтру нашлось 4 объявления, но это машины 2001–2014 годов с явно выдуманным пробегом (например, 133 км или 8932 км у машины 2013 года). Подходящих нет." }
+  ],
+  extraNote: "Ещё в Алматы много Corolla 2020–2023 годов с моторами 1,2 турбо, 1,5 и 2,0 — это версии для Китая и США, не официальные казахстанские. Я их не отбирал, но они есть в общем поиске.",
   sources: "Источники: «За рулём» (zr.ru), Kolesa.ru, Авто.ру, отзывы владельцев на Kolesa.kz, раздел «Реализация имущества» Freedom Bank (Corolla там есть только в Актобе)." };
 
 const guideState = {};
@@ -1271,7 +1352,7 @@ function cityPanel(g, i) {
   const prices = h.picks.map(p => p.price);
   const head = g.tiers
     ? `<p class="rules">До 8 млн ₸ по фильтрам: ${h.found} ${h.found === 1 ? "объявление" : "объявлений"}. От 8 до 10 млн ₸: ещё ${h.foundUp}. Отобрано ${h.picks.length}, из них ${yes} с казахским учётом.</p>`
-    : `<p class="rules">${h.found} ${h.found % 10 === 1 && h.found % 100 !== 11 ? "объявление" : [2,3,4].includes(h.found % 10) && ![12,13,14].includes(h.found % 100) ? "объявления" : "объявлений"} по фильтрам, отобрано ${h.picks.length}, из них ${yes} с казахским номером. Цены от ${fmtNum(Math.min(...prices))} до ${fmtNum(Math.max(...prices))} ₸.</p>`;
+    : !h.picks.length ? `<p class="honest">${esc(h.bankNote || "Подходящих объявлений нет.")}</p>` : `<p class="rules">${h.found} ${h.found % 10 === 1 && h.found % 100 !== 11 ? "объявление" : [2,3,4].includes(h.found % 10) && ![12,13,14].includes(h.found % 100) ? "объявления" : "объявлений"} по фильтрам, отобрано ${h.picks.length}, из них ${yes} с казахским номером. Цены от ${fmtNum(Math.min(...prices))} до ${fmtNum(Math.max(...prices))} ₸.</p>`;
   let body;
   if (g.tiers) {
     body = g.tiers.map((t, k) => {
@@ -1281,7 +1362,7 @@ function cityPanel(g, i) {
   } else body = `<ol class="picks">${h.picks.map((p, k) => pickCard(p, h, k)).join("")}</ol>`;
   const bp = h.bankPicks || [];
   const bankBlock = `<h3 class="tierh">Залоговые: в залоге у банка или продаёт сам банк</h3>
-    ${bp.length ? `<ol class="picks">${bp.map((p, k) => pickCard(p, h, 100 + k).replace(/<h3>\d+\. /, "<h3>")).join("")}</ol>` : `<p class="rules">${esc(h.bankNote || "Залоговых машин по вашим условиям здесь не нашлось: ни на Kolesa.kz, ни в разделе Freedom Bank.")}</p>`}
+    ${bp.length ? `<ol class="picks">${bp.map((p, k) => pickCard(p, h, 100 + k).replace(/<h3>\d+\. /, "<h3>")).join("")}</ol>` : `<p class="rules">${esc((h.picks.length || g.tiers) && h.bankNote ? h.bankNote : "Залоговых машин по вашим условиям здесь не нашлось: ни на Kolesa.kz, ни в разделе Freedom Bank.")}</p>`}
     ${bp.length && h.bankNote ? `<p class="rules">${esc(h.bankNote)}</p>` : ""}`;
   return `${head}${body}${bankBlock}
     <p class="sample"><a href="https://kolesa.kz/cars/${g.path || "toyota/camry"}/${h.slug}/?auto-custom=2&auto-run[to]=180000&price[to]=8000000${g.search ? "&" + g.search : ""}">Открыть весь поиск по городу ${esc(h.city)} на Kolesa.kz</a></p>`;
@@ -1307,6 +1388,7 @@ function guideHtml(c) {
     ${g.note ? `<p class="honest">${esc(g.note)}</p>` : ""}
     ${seg("city", g.hunts.map(h => h.city), st.city)}
     <div id="cityBox">${cityPanel(g, st.city)}</div>
+    ${g.extraNote ? `<p class="rules">${esc(g.extraNote)}</p>` : ""}
     <div class="box pledgebox"><h3>Как покупать залоговую машину</h3>${listHtml(pledgeTips, "dot")}</div>
     <p class="sample">${esc(g.sources)} Объявления меняются каждый день, перед поездкой позвоните продавцу и пробейте VIN.</p>
   </div>`;
@@ -1323,7 +1405,7 @@ function bindGuide(c) {
   }));
 }
 
-const genLabel = { V55: "рестайлинг V55", XV50: "XV50", XV70: "XV70", V75: "рестайлинг V75", G2: "2 поколение", R1: "рестайлинг 2023", R2: "рестайлинг 2025", U1: "до рестайлинга" };
+const genLabel = { E180: "E180", E210: "E210", V55: "рестайлинг V55", XV50: "XV50", XV70: "XV70", V75: "рестайлинг V75", G2: "2 поколение", R1: "рестайлинг 2023", R2: "рестайлинг 2025", U1: "до рестайлинга" };
 function pickCard(p, h, i) {
   const [cls, label] = plateBadge[p.plate];
   const url = p.url || "https://kolesa.kz/a/show/" + p.ad;
