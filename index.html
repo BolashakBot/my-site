@@ -174,6 +174,52 @@ h4.minus{color:light-dark(#b3261e,#ff8a80)}
 .crwarn{color:light-dark(#b3261e,#ff8a80);font-weight:600}
 .crmini{display:none}
 @media(max-width:760px){.crmini{display:flex;flex-direction:column;position:sticky;bottom:0;z-index:4;margin:0 max(5vw,16px);padding:10px 16px;border-radius:14px 14px 0 0;background:var(--ink);color:var(--bg);text-decoration:none;line-height:1.3}.crmini b{font-size:18px}.crmini span{font-size:13px;opacity:.8}.crwrap{grid-template-columns:minmax(0,1fr)}.crrow{grid-template-columns:minmax(0,1fr) auto}.crbar{grid-column:1/-1;grid-row:2}}
+.aig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:8px}
+.aic{border:1px solid var(--line);border-radius:18px;padding:0 clamp(16px,2vw,22px) 20px;display:flex;flex-direction:column}
+.aic .aith{margin:16px 0 14px}
+.rank{position:absolute;left:10px;top:8px;font:700 26px Unbounded,sans-serif;color:var(--paint)}
+.aitake{margin:0;font-weight:700;font-size:14px;color:var(--mute)}
+.aititle{margin:8px 0 4px;font-weight:600}
+.aimkt{margin:auto 0 0;padding:12px 14px;border-radius:12px;border:1px dashed var(--line);font-size:14px}
+.aic .verdict{margin-top:12px}
+.aic .mi{margin-bottom:14px}
+.aicmp table{table-layout:fixed;min-width:640px}
+.aicmp th:first-child,.aicmp td:first-child{width:22%}
+.aicmp td{white-space:normal;text-align:left!important;padding-left:16px;font-weight:500;min-width:160px}
+.aicmp td:first-child{padding-left:0;min-width:120px}
+.aicmp th{text-align:left}
+@media(max-width:900px){.aig{grid-template-columns:minmax(0,1fr)}}
+.aictl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end;padding:18px 20px;border:1px solid var(--line);border-radius:18px;margin-bottom:20px}
+.aiw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px}
+.aiwl{display:grid;gap:2px;font-size:14px;color:var(--mute)}
+.aiwl b{color:var(--ink)}
+.aiwl input{width:100%;accent-color:var(--paint);min-height:28px}
+.aif{display:grid;gap:10px;justify-items:start}
+.aif .seg{padding:0}
+.aipod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-bottom:24px}
+.aipod h3{font-size:20px;margin:0 0 2px}
+.aisc{position:absolute;right:10px;top:8px;font:700 22px Unbounded,sans-serif;padding:2px 10px;border-radius:10px;background:var(--paint);color:#fff}
+.aitbl table{min-width:980px}
+.aitbl th{font:700 13px Manrope,sans-serif;text-align:left;padding:8px 6px 8px 0;vertical-align:bottom;white-space:nowrap}
+.aitbl td{text-align:left;padding:8px 8px 8px 0;font-weight:500;vertical-align:middle}
+.aitbl td:first-child{color:var(--mute)}
+.aisort{font:inherit;color:inherit;background:none;border:0;padding:6px 0;cursor:pointer;min-height:36px}
+.aisort[aria-pressed=true]{color:var(--paint)}
+.ainame{min-width:230px;white-space:normal!important}
+.aiopen{display:grid;text-align:left;font:inherit;color:var(--ink);background:none;border:0;padding:4px 0;cursor:pointer;min-height:44px}
+.aiopen small{color:var(--mute);font-size:13px;font-weight:500}
+.aiopen:hover b{text-decoration:underline}
+.aibar{display:inline-flex;align-items:center;width:92px;height:24px;border-radius:6px;background:linear-gradient(90deg,color-mix(in srgb,var(--paint) 30%,transparent) var(--v),var(--chip) var(--v))}
+.aibar b{padding-left:8px}
+.sv{display:inline-grid;place-items:center;width:28px;height:24px;border-radius:6px;font-weight:700}
+.s1{background:light-dark(#fbd9d6,#4a1f1c)}.s2{background:light-dark(#fde6cc,#45301a)}.s3{background:light-dark(#f6efc4,#3d3818)}.s4{background:light-dark(#dcefd5,#1e3a22)}.s5{background:light-dark(#bfe5c8,#16452a)}
+.airow.on td{border-bottom:0}
+.aidet td{border-top:0;padding-top:0}
+.aidetin{padding:4px 18px 18px;background:var(--chip);border-radius:14px;white-space:normal}
+.aidetin p{max-width:90ch}
+@media(max-width:900px){.aipod{grid-template-columns:minmax(0,1fr)}.aictl{grid-template-columns:minmax(0,1fr)}.aiw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.aitbl .ainame{position:sticky;left:0;background:var(--bg);z-index:1}
+
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
 @media(max-width:760px){.body,.howto{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.bar{flex-wrap:wrap;gap:0;padding-top:10px}.logo{width:100%}.tabs{flex:1 1 100%;width:100%}.fig1{padding:16px 12px 16px 0}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig1:nth-child(2n){border-right:0}.fig1:nth-child(-n+2){border-bottom:1px solid var(--line)}}
@@ -1651,6 +1697,7 @@ function pickCard(p, h, i) {
 function tabsHtml(cur) {
   const t = cars.map(c => `<a class="tab" href="#${esc(c.id)}" ${c.id === cur ? 'aria-current="page"' : ""}><small>${esc(c.brand)}</small><b>${esc(c.model)}</b></a>`);
   if (cars.length > 1) t.unshift(`<a class="tab" href="#compare" ${cur === "compare" ? 'aria-current="page"' : ""}><small>Все модели</small><b>Сравнение</b></a>`);
+  t.unshift(`<a class="tab" href="#ai" ${cur === "ai" ? 'aria-current="page"' : ""}><small>Рейтинг всех</small><b>Выбор ИИ</b></a>`);
   t.unshift(`<a class="tab" href="#credit" ${cur === "credit" ? 'aria-current="page"' : ""}><small>Калькулятор</small><b>Автокредит</b></a>`);
   t.push(`<a class="tab add" href="#add" ${cur === "add" ? 'aria-current="page"' : ""}><span aria-hidden="true">+</span> Добавить</a>`);
   return t.join("");
@@ -1684,6 +1731,180 @@ function carView(c) {
       ${c.sample ? `<p class="sample">Это пример, чтобы показать оформление. Пришлите свою модель, и я заменю или дополню его.</p>` : ""}
     </div>
   </section>`;
+}
+
+const aiCrit = [["m", "Мотор"], ["b", "Коробка"], ["r", "Ремонт"], ["l", "Ликвидность"], ["f", "Свежесть"], ["p", "Практичность"]];
+const aiW0 = [5, 4, 4, 2, 3, 2];
+const aiCars = [
+  { id: "camry50", n: "Toyota Camry 50", body: "sedan", hex: "#2c3e57", take: "2.5 + 6АКПП", eng: "2.5 2AR-FE · 6АКПП", s: [5, 5, 4, 5, 1, 4], mk: [218, "2012–2016", 7400000, 161000], tab: "camry-50",
+    plus: ["Мотор и коробка те же, что у RAV4: ресурс 400–500 тыс. км.", "Знает любой сервис, запчасти на каждом углу.", "Продаётся быстрее всех и почти не дешевеет."],
+    minus: ["Возраст 10+ лет — свежесть почти минимальная.", "Много машин из такси, со скрученным пробегом и битых из США.", "Одна из самых угоняемых машин."] },
+  { id: "camry70", n: "Toyota Camry 70", body: "sedan", hex: "#8e1b24", take: "2.5 + 8АКПП", eng: "2.5 A25A · 8АКПП", s: [4, 4, 4, 5, 3, 4], mk: [15, "2018–2020", 7700000, 135000], tab: "camry-70",
+    plus: ["Свежее и комфортнее Camry 50, мотор мощнее.", "Ликвидность как у всех Тойот."],
+    minus: ["В 8 млн с пробегом до 180 тыс. км — всего около 15 объявлений на всю страну.", "Мотор и 8-ступенчатый автомат сложнее и дороже в ремонте, чем 2AR + 6АКПП.", "Часть машин привезена из-за границы — смотрите историю."] },
+  { id: "rav4", n: "Toyota RAV4 XA40", body: "suv", hex: "#7b8794", take: "2.5 + 6АКПП, лучше 4WD", eng: "2.5 2AR-FE · 6АКПП", s: [5, 5, 4, 5, 1, 5], mk: [324, "2014–2017", 6800000, 152000],
+    plus: ["Мотор 2AR-FE — ресурс 400–500 тыс. км, связка с 6АКПП оптимальная для XA40.", "Клиренс около 197 мм и полный привод.", "Лучшая перепродажа среди кроссоверов; контрактный 2AR на Колёсах — около 700 тыс. ₸."],
+    minus: ["Значительная часть объявлений — 2.0 с вариатором: его ресурс около 150 тыс. км, у мотора стук фазорегулятора и жор масла. Не брать.", "Помпа может потечь на 60–80 тыс. км, корродирует проводка лямбда-зондов.", "Жёсткая подвеска, тесновато сзади; машинам 10 лет."] },
+  { id: "corolla", n: "Toyota Corolla E180", body: "sedan", hex: "#b9bec5", take: "1.6 + вариатор/АКПП", eng: "1.6 1ZR · вариатор", s: [4, 3, 5, 5, 2, 3], mk: [179, "2014–2018", 7000000, 139000], tab: "toyota-corolla",
+    plus: ["Простой и дешёвый мотор, Toyota хорошо держит цену."],
+    minus: ["Чаще всего с вариатором — служит, но не любит резких стартов.", "Слабая динамика; за 7 млн это уже не свежая машина класса C."] },
+  { id: "cerato", n: "Kia Cerato IV", body: "sedan", hex: "#3a4f66", take: "1.6 или 2.0 + 6АКПП", eng: "1.6/2.0 MPI · 6АКПП", s: [4, 5, 5, 4, 4, 3], mk: [55, "2019–2022", 7500000, 102000],
+    plus: ["Самая свежая машина своего класса за эти деньги.", "Атмосферные моторы на цепи, АИ-92; автомат A6GF1 без явных слабых мест, служит 250–280 тыс. км.", "Запчасти дешёвые и общие с Rio, Creta, Elantra; кузов хорошо держит коррозию."],
+    minus: ["Задиры в цилиндрах (особенно 2.0); катализатор живёт 80–100 тыс. км. Эндоскопия обязательна.", "Слабая шумоизоляция арок, тонкая краска — сколы.", "Клиренс 150 мм; подвеска просит вложений на 100–150 тыс. км."] },
+  { id: "elantra", n: "Hyundai Elantra", body: "sedan", hex: "#2f5d8a", take: "2.0 или 1.6 + 6АКПП", eng: "1.6/2.0 MPI · 6АКПП", s: [4, 5, 5, 4, 4, 3], mk: [580, "2019–2023", 7300000, 102000], tab: "hyundai-elantra",
+    plus: ["По технике — близнец Cerato: те же моторы и автомат.", "Предложений больше всех среди седанов — легко выбрать живую."],
+    minus: ["Около четверти объявлений — китайские 1.5 с вариатором. Их оценка ниже, они не для этого места.", "Те же риски, что у Cerato: задиры, катализатор, сколы."] },
+  { id: "creta", n: "Hyundai Creta", body: "suv", hex: "#5f6b78", take: "1.6 или 2.0 + 6АКПП", eng: "1.6/2.0 MPI · 6АКПП", s: [4, 5, 5, 4, 3, 4], mk: [164, "2019–2020", 7600000, 115000],
+    plus: ["Самый дешёвый в ремонте кроссовер: моторы и автомат как у Rio и Sportage.", "Клиренс 190 мм.", "Моторы шумные, но в целом беспроблемные."],
+    minus: ["У 1.6 царапины в цилиндрах из-за крошки катализатора; с возрастом масложор — до 2 л на 1000 км.", "У 2.0 — стук гидрокомпенсаторов.", "Салон и багажник скромнее, чем у Sportage/Tucson."] },
+  { id: "accent", n: "Hyundai Accent", body: "sedan", hex: "#c9a227", take: "1.6 + 6АКПП", eng: "1.6 MPI · 6АКПП", s: [4, 5, 5, 4, 4, 2], mk: [612, "2020–2021", 6590000, 98000],
+    plus: ["Стоит в среднем 6,6 млн — останется около 1,4 млн запаса.", "Тот же простой 1.6 и 6АКПП, ремонт копеечный."],
+    minus: ["Класс B: тесно, шумно, простая отделка.", "Много машин из такси — смотрите салон и историю."] },
+  { id: "rio", n: "Kia Rio", body: "sedan", hex: "#b3122a", take: "1.6 + 6АКПП", eng: "1.6 MPI · 6АКПП", s: [4, 5, 5, 4, 4, 2], mk: [243, "2020–2021", 6500000, 113000],
+    plus: ["Близнец Accent, стоит в среднем 6,5 млн.", "Почти все — 1.6 с автоматом, запчасти дешёвые."],
+    minus: ["Маленькая, шумная.", "Часто такси."] },
+  { id: "sportage", n: "Kia Sportage IV", body: "suv", hex: "#8e2b2b", take: "2.0 MPI + 6АКПП, 4×2", eng: "2.0 MPI · 6АКПП", s: [3, 5, 5, 4, 3, 4], mk: [24, "2017–2020", 7500000, 140000],
+    plus: ["На 3–5 лет моложе RAV4 за те же деньги.", "Проверенный 6АКПП, клиренс 182 мм, багажник 491 л.", "С 2017 г. на 2.0 добавили масляные форсунки — задиров меньше."],
+    minus: ["Задиры G4NA, ремонтный размер поршня один — чаще меняют мотор.", "Половина объявлений — 2.4 GDI, его лучше пропустить.", "Стук рейки на 50–60 тыс. км, рано изнашиваются колодки и помпа."] },
+  { id: "tucson", n: "Hyundai Tucson", body: "suv", hex: "#41644a", take: "2.0 MPI + 6АКПП", eng: "2.0 MPI · 6АКПП", s: [3, 5, 5, 4, 3, 4], mk: [47, "2017–2019", 7500000, 140000],
+    plus: ["Почти близнец Sportage, но объявлений вдвое больше, и большинство — с 2.0.", "Дешёвые запчасти."],
+    minus: ["Те же риски мотора G4NA, эндоскопия обязательна.", "2.4 GDI пропускайте."] },
+  { id: "k5", n: "Kia K5", body: "sedan", hex: "#22262c", take: "2.0 или 2.5 (местные версии)", eng: "1.6T/2.0/2.5 · АКПП", s: [3, 4, 4, 4, 4, 4], mk: [522, "2021–2022", 7290000, 81000],
+    plus: ["Большой свежий седан с пробегом около 80 тыс. км за 7,3 млн."],
+    minus: ["В объявлениях в основном мотор 1.6 турбо, а казахстанские K5 шли с 2.0 и 2.5. Значит, много машин привезено — проверяйте происхождение и историю.", "Ремонт турбомотора дороже атмосферного."] },
+  { id: "sonata", n: "Hyundai Sonata LF", body: "sedan", hex: "#4a4f57", take: "только 2.0 MPI", eng: "2.0 MPI / 2.4 GDI · 6АКПП", s: [2, 5, 4, 4, 2, 4], mk: [163, "2016–2019", 7400000, 130000],
+    plus: ["Большой, комфортный седан дешевле Камри."],
+    minus: ["Большинство — 2.4 GDI: у этой серии история с задирами и вкладышами.", "Держит цену хуже Камри."] },
+  { id: "optima", n: "Kia Optima JF", body: "sedan", hex: "#6b2a3a", take: "только 2.0 MPI", eng: "2.4 GDI · 6АКПП", s: [2, 5, 4, 3, 2, 4], mk: [103, "2017–2018", 7200000, 129000],
+    plus: ["Хорошее оснащение за эти деньги."],
+    minus: ["Почти все объявления — 2.4 GDI, риск задиров и вкладышей.", "Дешевеет быстрее Sonata и Камри."] },
+  { id: "cobalt", n: "Chevrolet Cobalt", body: "sedan", hex: "#d8dade", take: "1.5 + 6АКПП (или механика)", eng: "1.5 B15D2 · 6АКПП", s: [4, 3, 5, 4, 5, 2], mk: [1107, "2023", 4900000, 75000],
+    plus: ["За 4,9 млн — машина 2023 года: остаётся 3 млн.", "Мотор с чугунным блоком и цепью ГРМ, кузов почти не ржавеет.", "Запчасти копеечные, есть специализированные магазины."],
+    minus: ["Автомат слабее механики — проверять, как переключает после прогрева.", "Простой шумный салон, слабая динамика, много такси."] },
+  { id: "onix", n: "Chevrolet Onix", body: "sedan", hex: "#a33a2a", take: "1.2 турбо + 6АКПП", eng: "1.2T · 6АКПП", s: [3, 3, 4, 3, 5, 2], mk: [204, "2023–2025", 5850000, 41000],
+    plus: ["Почти новый за 5,9 млн; новый у дилера — от 6,99 до 7,99 млн с гарантией."],
+    minus: ["Трёхцилиндровый 1.2 турбо слишком новый — ресурс пока неизвестен.", "Маленький."] },
+  { id: "vesta", n: "Lada Vesta", body: "sedan", hex: "#e07a1f", take: "1.6 + механика", eng: "1.6 16V · МКПП", s: [4, 4, 5, 3, 3, 3], mk: [325, "2019–2020", 4090000, 115000],
+    plus: ["Самая дешёвая: около 4,1 млн.", "Запчасти копеечные, чинит любой гараж."],
+    minus: ["В основном механика (оценка коробки — за неё). Робот и вариатор заметно хуже.", "Шумы, качество сборки, дешевеет быстрее корейцев."] },
+  { id: "polo", n: "Volkswagen Polo", body: "sedan", hex: "#2b4c7e", take: "1.6 + 6АКПП Aisin", eng: "1.6 CWVA · 6АКПП", s: [4, 5, 4, 3, 3, 2], mk: [296, "2018–2020", 4700000, 127000],
+    plus: ["Надёжная связка 1.6 + автомат Aisin; хорошая антикоррозийная защита.", "Около 4,7 млн — большой запас бюджета."],
+    minus: ["Система охлаждения: помпа, термостаты, бачок подтекают.", "Тесно, запчасти чуть дороже корейских."] },
+  { id: "rapid", n: "Skoda Rapid", body: "sedan", hex: "#3d7a5a", take: "1.6 + 6АКПП Aisin", eng: "1.6 · 6АКПП", s: [4, 5, 4, 3, 3, 3], mk: [31, "2016–2020", 5500000, 140000],
+    plus: ["Та же техника, что у Polo, но лифтбек с большим багажником."],
+    minus: ["Мало предложений.", "Те же болячки системы охлаждения."] },
+  { id: "mazda6", n: "Mazda 6 GJ", body: "sedan", hex: "#7a1f2b", take: "2.0 или 2.5 + 6АКПП", eng: "2.0/2.5 · 6АКПП", s: [4, 5, 3, 3, 2, 4], mk: [8, "2014–2017", 7200000, 169000],
+    plus: ["Классический 6АКПП, кузов долго не ржавеет.", "Лучшая управляемость в списке."],
+    minus: ["Непосредственный впрыск — нагар на клапанах.", "Всего около 8 объявлений в бюджете, запчасти дороже."] },
+  { id: "crv", n: "Honda CR-V IV", body: "suv", hex: "#5a5a5a", take: "2.0 или 2.4 + АКПП", eng: "2.0/2.4 · АКПП", s: [5, 4, 3, 4, 1, 5], mk: [6, "2012", 7950000, 146000],
+    plus: ["Один из самых надёжных кроссоверов в мире."],
+    minus: ["В бюджете почти нет — около 6 объявлений, и все 2012 г.", "Муфта задней оси может отказать — машина станет переднеприводной."] },
+  { id: "outlander", n: "Mitsubishi Outlander III", body: "suv", hex: "#646d76", take: "2.0 или 2.4 + вариатор", eng: "2.0/2.4 · вариатор", s: [4, 3, 4, 3, 1, 5], mk: [28, "2013–2015", 7000000, 160000],
+    plus: ["Простые моторы с ресурсом 250–300 тыс. км.", "Вариатор надёжнее других Jatco: первые проблемы — через 150–200 тыс. км."],
+    minus: ["Кузов без цинка, ржавеет.", "Течь бачков радиатора; машинам 10+ лет."] },
+  { id: "xtrail", n: "Nissan X-Trail T32", body: "suv", hex: "#3c4a5c", take: "2.0/2.5 + вариатор", eng: "2.0/2.5 · вариатор JF016E", s: [4, 2, 3, 3, 1, 5], mk: [53, "2014–2017", 7600000, 140000],
+    plus: ["Большой, моторы надёжные."],
+    minus: ["Всё решает вариатор JF016E: фрикционы, соленоиды, гидроблок. Ремонт дорогой.", "Дорого за свой возраст."] },
+  { id: "qashqai", n: "Nissan Qashqai J11", body: "suv", hex: "#8a5a2b", take: "2.0 + вариатор", eng: "2.0 · вариатор JF016E", s: [4, 2, 3, 3, 2, 4], mk: [119, "2016–2019", 7000000, 118000],
+    plus: ["Свежее X-Trail за те же деньги."],
+    minus: ["Тот же вариатор JF016E — главный риск."] },
+  { id: "forester", n: "Subaru Forester SJ", body: "suv", hex: "#2f5f8a", take: "2.5 + вариатор", eng: "2.5 оппозитный · вариатор", s: [3, 3, 2, 3, 1, 5], mk: [63, "2014–2016", 6900000, 154000],
+    plus: ["Лучший полный привод в списке и большой клиренс."],
+    minus: ["Оппозитный мотор склонен к масложору, вариатор дорог в ремонте.", "Самый дорогой сервис в списке."] },
+  { id: "cs55", n: "Changan CS55 Plus", body: "suv", hex: "#d9531e", take: "1.5 турбо + робот", eng: "1.5T · робот DCT", s: [3, 3, 3, 2, 5, 4], mk: [52, "2023–2024", 7890000, 49000], tab: "changan-cs55",
+    plus: ["Машина 1–2 лет с пробегом около 50 тыс. км и богатым оснащением."],
+    minus: ["Турбо и робот — ремонт дороже атмосферника с автоматом.", "Быстро теряет в цене, история надёжности короткая."] },
+  { id: "univ", n: "Changan UNI-V", body: "sedan", hex: "#1f6f78", take: "1.5 турбо + робот", eng: "1.5T · робот DCT", s: [3, 3, 3, 2, 5, 3], mk: [12, "2023", 7900000, 65000], tab: "changan-uni-v",
+    plus: ["Яркий дизайн, свежий год."],
+    minus: ["Мало предложений, быстро дешевеет.", "Турбо + робот."] },
+  { id: "coolray", n: "Geely Coolray", body: "suv", hex: "#d07a10", take: "1.5 турбо + робот", eng: "1.5T · робот DCT", s: [3, 3, 3, 2, 5, 3], mk: [59, "2023–2024", 7400000, 51000], tab: "geely-coolray",
+    plus: ["Свежий, массовой коррозии больше нет."],
+    minus: ["Турбо + робот, только передний привод.", "Быстро дешевеет."] },
+  { id: "tiggo7", n: "Chery Tiggo 7 Pro", body: "suv", hex: "#5b6f8a", take: "1.5 турбо + вариатор", eng: "1.5T · вариатор", s: [3, 3, 3, 2, 5, 4], mk: [141, "2022–2023", 7250000, 74000],
+    plus: ["Просторный, свежий, клиренс 190 мм."],
+    minus: ["Только одна связка: 1.5 турбо + вариатор, привод только передний.", "Сильно дешевеет."] },
+  { id: "jolion", n: "Haval Jolion", body: "suv", hex: "#7c8b6a", take: "1.5 турбо + робот", eng: "1.5T · робот DCT", s: [3, 3, 3, 2, 5, 4], mk: [53, "2022–2024", 7350000, 60000],
+    plus: ["Лучшее оснащение среди китайцев; металл хорошо держит коррозию."],
+    minus: ["Почти все — с роботом.", "Багажник меньше 300 л, клиренс около 170 мм."] }
+];
+let aiSt = { w: aiW0.slice(), f: "all", sort: "score", dir: -1, open: "" };
+try { const v = JSON.parse(localStorage.getItem("dicars-ai") || "null"); if (v && Array.isArray(v.w) && v.w.length === 6) aiSt.w = v.w.map(x => Math.max(0, Math.min(5, +x || 0))); } catch (e) {}
+const aiSave = () => { try { localStorage.setItem("dicars-ai", JSON.stringify({ w: aiSt.w })); } catch (e) {} };
+const aiScore = c => { const W = aiSt.w.reduce((a, b) => a + b, 0) || 1; return Math.round(c.s.reduce((a, v, i) => a + v * aiSt.w[i], 0) / W * 20); };
+const mln = p => (p / 1e6).toFixed(2).replace(/\.?0+$/, "").replace(".", ",") + " млн";
+function aiList() {
+  let list = aiCars.filter(c => aiSt.f === "all" || c.body === aiSt.f).map(c => ({ c, sc: aiScore(c) }));
+  const byScore = list.slice().sort((a, b) => b.sc - a.sc);
+  byScore.forEach((x, i) => x.rank = i + 1);
+  const key = aiSt.sort;
+  const val = x => key === "score" ? x.sc : key === "price" ? x.c.mk[2] : key === "run" ? x.c.mk[3] : key === "count" ? x.c.mk[0] : x.c.s[+key];
+  list.sort((a, b) => (val(a) - val(b)) * aiSt.dir || b.sc - a.sc);
+  return { list, top: byScore.slice(0, 3) };
+}
+function aiBody() {
+  const { list, top } = aiList();
+  const th = (k, t) => `<th><button type="button" class="aisort" data-k="${k}" aria-pressed="${aiSt.sort === k}">${t}${aiSt.sort === k ? (aiSt.dir < 0 ? " ↓" : " ↑") : ""}</button></th>`;
+  const L = (cls, a) => `<ul class="${cls}">${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  return `<div class="aipod">${top.map(x => `<article class="aic">
+      <div class="pthumb aith">${carSvg({ brand: "", model: x.c.n, body: x.c.body, paint: x.c.hex }, "ap" + x.c.id)}<span class="rank">${x.rank}</span><span class="aisc">${x.sc}</span></div>
+      <h3>${esc(x.c.n)}</h3><p class="aitake">${esc(x.c.take)} · ${esc(x.c.mk[1])} · ~${mln(x.c.mk[2])} ₸</p>
+      ${L("pl", x.c.plus.slice(0, 2))}${L("mi", x.c.minus.slice(0, 1))}
+    </article>`).join("")}</div>
+    <div class="cmp aitbl"><table>
+      <thead><tr><th>#</th><th class="ainame">Модель</th>${th("score", "Итог")}${aiCrit.map((c, i) => th(String(i), c[1])).join("")}${th("price", "Цена")}${th("run", "Пробег")}${th("count", "Объявл.")}</tr></thead>
+      <tbody>${list.map(x => { const c = x.c, o = aiSt.open === c.id; return `<tr class="airow${o ? " on" : ""}">
+          <td>${x.rank}</td>
+          <td class="ainame"><button type="button" class="aiopen" data-id="${c.id}" aria-expanded="${o}"><b>${esc(c.n)}</b><small>${esc(c.eng)} · ${esc(c.mk[1])}</small></button></td>
+          <td><span class="aibar" style="--v:${x.sc}%"><b>${x.sc}</b></span></td>
+          ${c.s.map(v => `<td><span class="sv s${v}">${v}</span></td>`).join("")}
+          <td>${mln(c.mk[2])}</td><td>${fmt(c.mk[3])}</td><td>${fmt(c.mk[0])}</td></tr>
+        ${o ? `<tr class="aidet"><td colspan="${5 + aiCrit.length + 1}"><div class="aidetin">
+          <p><b>Что брать:</b> ${esc(c.take)}. На Колёсах ${fmt(c.mk[0])} растаможенных объявлений до 8 млн и 180 тыс. км; обычно ${esc(c.mk[1])} г., около ${mln(c.mk[2])} ₸, пробег около ${fmt(c.mk[3])} км.</p>
+          <div class="pc"><div><h4 class="plus">Плюсы</h4>${L("pl", c.plus)}</div><div><h4 class="minus">Минусы и риски</h4>${L("mi", c.minus)}</div></div>
+          ${c.tab ? `<p><a class="go" href="#${esc(c.tab)}">Подробно и варианты — во вкладке модели</a></p>` : ""}
+        </div></td></tr>` : ""}`; }).join("")}</tbody>
+    </table></div>`;
+}
+function aiView() {
+  return `<section style="--paint:#6b3fd1">
+    <div class="wrap head"><div><p class="brand">Мой выбор</p><h1>Выбор ИИ: все машины до 8 млн ₸</h1></div>
+      <ul class="meta"><li>${aiCars.length} моделей</li><li>Колёса, декабрь 2026</li><li>растаможен · до 180 тыс. км</li></ul></div>
+    <div class="wrap">
+      <p class="honest" style="margin-top:20px">Я оценил каждую модель по шести пунктам от 1 до 5 и посчитал итог из 100. Мотор, коробка и цена ремонта — моя оценка по обзорам и отзывам владельцев. Свежесть — по тому, какие годы реально продаются на Колёсах в этом бюджете. Двигайте ползунки, если для вас что-то важнее: рейтинг пересчитается. Нажмите на модель в таблице, чтобы увидеть плюсы и минусы.</p>
+      <div class="aictl">
+        <div class="aiw">${aiCrit.map((c, i) => `<label class="aiwl"><span>${c[1]} <b id="aiwv${i}">${aiSt.w[i]}</b></span><input type="range" min="0" max="5" step="1" value="${aiSt.w[i]}" data-w="${i}" aria-label="Важность: ${c[1]}"></label>`).join("")}</div>
+        <div class="aif"><div class="seg" role="group" aria-label="Тип кузова">${[["all", "Все"], ["sedan", "Седаны"], ["suv", "Кроссоверы"]].map(([v, t]) => `<button type="button" class="segb" data-f="${v}" aria-pressed="${aiSt.f === v}" aria-selected="${aiSt.f === v}">${t}</button>`).join("")}</div>
+          <button type="button" class="copy" id="aiReset" style="margin-top:0">Сбросить важность</button></div>
+      </div>
+      <div id="aiBody">${aiBody()}</div>
+      <div class="pc2" style="margin:28px 0 24px">
+        <div class="box"><h3>Что важно знать про рейтинг</h3><ul class="dot">
+          <li>Наверху почти одни корейцы с атмосферником и 6АКПП. Этот мотор и коробка стоят на десятке моделей, поэтому ремонт дешёвый, а за 8 млн вы получаете машину 2019–2022 года.</li>
+          <li>Тойоты (Camry 50, RAV4) лучшие по мотору и коробке, но в нашем бюджете им 10+ лет. Поставьте «Свежесть» на 0 — и они поднимутся наверх.</li>
+          <li>Китайцы свежие, но турбо + робот/вариатор и быстрая потеря в цене опускают их вниз.</li>
+          <li>Cobalt, Polo, Accent, Vesta стоят 4–6,5 млн. Оставшиеся деньги — это ваш запас на ремонт.</li></ul></div>
+        <div class="box"><h3>Перед покупкой любой</h3><ul class="dot">
+          <li>Диагностика на СТО и эндоскопия цилиндров.</li>
+          <li>Проверка на залог, ДТП и такси по базам.</li>
+          <li>Сверьте пробег с историей ТО и износом салона.</li>
+          <li>Для вариатора и робота — отдельная диагностика коробки.</li></ul></div>
+      </div>
+      <p class="sample">Цены, годы и пробеги — медианы растаможенных объявлений на Колёсах (до 8 млн ₸, до 180 тыс. км), декабрь 2026 г. Сведения о ресурсе и болячках — из обзоров «За рулём», Авто.ру, Kursiv и отзывов владельцев. Оценки 1–5 — моё мнение, а не официальный рейтинг.</p>
+    </div>
+  </section>`;
+}
+function bindAi() {
+  const body = document.getElementById("aiBody");
+  const re = () => { body.innerHTML = aiBody(); };
+  document.querySelectorAll("[data-w]").forEach(r => r.addEventListener("input", () => { const i = +r.dataset.w; aiSt.w[i] = +r.value; document.getElementById("aiwv" + i).textContent = r.value; aiSave(); re(); }));
+  document.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => { aiSt.f = b.dataset.f; document.querySelectorAll("[data-f]").forEach(x => { x.setAttribute("aria-pressed", x === b); x.setAttribute("aria-selected", x === b); }); re(); }));
+  document.getElementById("aiReset").addEventListener("click", () => { aiSt.w = aiW0.slice(); aiSave(); aiSt.w.forEach((v, i) => { document.querySelector(`[data-w="${i}"]`).value = v; document.getElementById("aiwv" + i).textContent = v; }); re(); });
+  body.addEventListener("click", e => {
+    const s = e.target.closest(".aisort");
+    if (s) { const k = s.dataset.k; if (aiSt.sort === k) aiSt.dir = -aiSt.dir; else { aiSt.sort = k; aiSt.dir = (k === "price" || k === "run") ? 1 : -1; } re(); return; }
+    const o = e.target.closest(".aiopen");
+    if (o) { aiSt.open = aiSt.open === o.dataset.id ? "" : o.dataset.id; re(); const nb = body.querySelector(`.aiopen[data-id="${o.dataset.id}"]`); if (nb) nb.focus(); }
+  });
 }
 
 function compareView() {
@@ -1734,12 +1955,13 @@ const tabs = document.getElementById("tabs");
 
 function render() {
   let id = location.hash.slice(1);
-  if (!(id === "add" || id === "credit" || (id === "compare" && cars.length > 1) || cars.some(c => c.id === id))) id = cars[0] ? cars[0].id : "add";
+  if (!(id === "add" || id === "credit" || id === "ai" || (id === "compare" && cars.length > 1) || cars.some(c => c.id === id))) id = cars[0] ? cars[0].id : "add";
   tabs.innerHTML = tabsHtml(id);
   const car = cars.find(c => c.id === id);
-  view.innerHTML = car ? carView(car) : id === "credit" ? creditView() : id === "compare" ? compareView() : addView();
+  view.innerHTML = car ? carView(car) : id === "credit" ? creditView() : id === "ai" ? aiView() : id === "compare" ? compareView() : addView();
   if (id === "credit") bindCredit();
-  document.title = car ? car.brand + " " + car.model + " · DiCars" : "DiCars";
+  if (id === "ai") bindAi();
+  document.title = car ? car.brand + " " + car.model + " · DiCars" : id === "ai" ? "Выбор ИИ · DiCars" : "DiCars";
   if (car && car.guide) bindGuide(car);
   const tpl = document.getElementById("tpl");
   if (tpl) tpl.textContent = template;
